@@ -1,0 +1,96 @@
+﻿<Window x:Class="_2001toolkit.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="2001 Toolkit" Height="780" Width="1180" MinWidth="900" MinHeight="500"
+        Icon="icon.ico"
+        Background="#151515" Foreground="#E6E6E6" FontFamily="Segoe UI" FontSize="13">
+    <Window.Resources>
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#A8A8A8"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,9"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Background="#1B1B1B" BorderBrush="#2E2E2E" BorderThickness="0,0,1,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="14,18,14,14">
+                    <TextBlock Text="2001 Toolkit" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="Build 1.0.0" FontSize="11" Opacity="0.5" Margin="0,2,0,0"/>
+
+                    <Grid Margin="0,16,0,0">
+                        <TextBox x:Name="SearchBox" Background="#232323" Foreground="#E6E6E6"
+                                 BorderBrush="#333333" CaretBrush="#E6E6E6" Padding="10,7"
+                                 TextChanged="Search_Changed"/>
+                        <TextBlock x:Name="SearchHint" Text="Search tweaks..." Foreground="#707070"
+                                   Margin="12,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                    </Grid>
+
+                    <StackPanel x:Name="Nav" Margin="0,14,0,0">
+                        <Button Content="Home" Style="{StaticResource NavButton}" Tag="Home" Click="Nav_Click"/>
+
+                        <TextBlock Text="CONTROL" FontSize="11" Opacity="0.45" Margin="4,16,0,6"/>
+                        <Button Content="Gaming"      Style="{StaticResource NavButton}" Tag="Gaming"      Click="Nav_Click"/>
+                        <Button Content="System"      Style="{StaticResource NavButton}" Tag="System"      Click="Nav_Click"/>
+                        <Button Content="Network"     Style="{StaticResource NavButton}" Tag="Network"     Click="Nav_Click"/>
+                        <Button Content="Updates"     Style="{StaticResource NavButton}" Tag="Updates"     Click="Nav_Click"/>
+                        <Button Content="Peripherals" Style="{StaticResource NavButton}" Tag="Peripherals" Click="Nav_Click"/>
+                        <Button Content="Services"    Style="{StaticResource NavButton}" Tag="Services"    Click="Nav_Click"/>
+
+                        <TextBlock Text="RECOVERY" FontSize="11" Opacity="0.45" Margin="4,20,0,6"/>
+                        <Button Content="Troubleshooting"      Style="{StaticResource NavButton}" Tag="Troubleshooting" Click="Nav_Click"/>
+                        <Button Content="Stability Monitor"    Style="{StaticResource NavButton}" Tag="Stability"       Click="Nav_Click"/>
+                        <Button Content="Configuration Backup" Style="{StaticResource NavButton}" Tag="Backup"          Click="Nav_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="30"/>
+            </Grid.RowDefinitions>
+
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="40,30,40,20" MaxWidth="1100" HorizontalAlignment="Stretch">
+                    <TextBlock x:Name="PageTitle" FontSize="26" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="PageSubtitle" Opacity="0.6" Margin="0,4,0,22"/>
+                    <UniformGrid x:Name="CardHost" Columns="2"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Row="1" Background="#1B1B1B" BorderBrush="#2E2E2E" BorderThickness="0,1,0,0">
+                <Grid Margin="16,0">
+                    <TextBlock x:Name="ViewLabel" VerticalAlignment="Center" FontSize="12" Opacity="0.6"/>
+                    <TextBlock x:Name="AdminLabel" VerticalAlignment="Center" HorizontalAlignment="Right"
+                               FontSize="12" Foreground="#9A9A9A"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
